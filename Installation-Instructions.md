@@ -1,5 +1,5 @@
 The installation will require the installation of the following components
-  1. Ubuntu (these instructions are for Ubuntu version 12.04 LTS)
+  1. Ubuntu (these instructions are for Ubuntu version 14.04 LTS)
   2. Configure Proxy Settings
   3. Git
   4. RVM and Ruby 2
@@ -13,10 +13,8 @@ The installation will require the installation of the following components
 1. Installing Ubuntu
 -------------------------------------------
 
-The ISO for ubuntu 12.04 LTS can be downloaded from the following URL:
-http://releases.ubuntu.com/precise/
-
-These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-12.04.1-server-amd64.iso).
+The ISO for ubuntu 14.04 LTS can be downloaded from the following URL:
+http://releases.ubuntu.com/14.04/
 
 Installing Ubuntu is a fairly straight-forward process, but for more details on installing Ubuntu please visit the following URLs:
 
@@ -24,7 +22,7 @@ Installing Ubuntu is a fairly straight-forward process, but for more details on 
 https://help.ubuntu.com/community/GraphicalInstall
 
 **Installation using the Alternate CD (more configuration options):**
-https://help.ubuntu.com/12.04/installation-guide/index.html
+https://help.ubuntu.com/14.04/installation-guide/index.html
 
 Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu.  Note: the last command in the group below is only necessary if any packages were actually upgraded.
 
@@ -46,7 +44,7 @@ In the output of this command, look under the block labelled eth0, you should fi
 2. Configure Proxy Settings
 -------------------------------------------
 
-This step is only required if the server you are installing Bonnie onto needs to go through an HTTP proxy server to reach the internet.  These steps will ensure that the appropriate proxy settings are in place for every user that logs into the system.
+This step is only required if the server you are installing Crucible onto needs to go through an HTTP proxy server to reach the internet.  These steps will ensure that the appropriate proxy settings are in place for every user that logs into the system.
 
 Use your favourite text editor to create a file in _/etc/profile.d_ named **http_proxy.sh** with the following contents.  In the sample below, replace _your.proxy.host.com_ with the fully-qualified host name of your proxy server, and _your.proxy.port_ with the port number that the proxy server uses.
 
@@ -85,43 +83,27 @@ First we will need to install some dependencies:
 
     sudo apt-get install build-essential openssl libssl-dev libreadline6 libreadline6-dev curl zlib1g zlib1g-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison subversion pkg-config
 
-Next install RVM.  This will install RVM for all users
+Next install Ruby.
 
-    curl -L get.rvm.io | sudo -i bash -s stable
+    cd
+    git clone git://github.com/sstephenson/rbenv.git .rbenv
+    echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+    echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+    exec $SHELL
 
-Log out, and then log back in again so that the settings RVM installs will be loaded in your environment. Once you have logged back in, run the following commands. These will install some more dependencies.
+    git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+    echo 'export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"' >> ~/.bashrc
+    exec $SHELL
 
-We will install these dependencies using an admin console. The admin console can be opened with the following command:
+    git clone https://github.com/sstephenson/rbenv-gem-rehash.git ~/.rbenv/plugins/rbenv-gem-rehash
 
-    sudo -i
+    rbenv install 2.2.3
+    rbenv global 2.2.3
+    ruby -v
 
-Next we want to set the autolibs flag in rvm
-   
-    rvm autolibs enable
-
-Next we want to install Ruby 2.0.0 using RVM
-
-    rvm install 2.0.0
-
-If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
-
-Set ruby version 1.9.3 to be the default version:
-
-    rvm --default 2.0.0
-
-Install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Bonnie source code:
+Install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Crucible source code:
 
     gem install bundler
-
-Close the admin console by running:
-
-    exit
-
-setup rvm for the admin user:
-
-    source /etc/profile.d/rvm.sh
-    rvm use 2.0.0
-    rvm --default 2.0.0
 
 5. Installing MongoDB
 -------------------------------------------
@@ -132,6 +114,7 @@ MongoDB is the database used by Bonnie.  To install MongoDB run the commands:
     sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10
     sudo apt-get update
     sudo apt-get install mongodb-10gen=2.4.6
+    sudo service mongodb start
 
 To test connection (wait at least 15 seconds to let the db start up), run the command below.  If the command exits with a error about not being able to connect, then reboot, and log back in as the admin user.  Sometimes mongodb fails to create a network socket when it is started immediately after installation.  It should automatically start when the system is rebooted.
 
@@ -145,137 +128,130 @@ Type 'exit' to exit the mongo shell
 
     exit
 
-6. Installing libxml2 2.8 from source
+8. Crucible Source Code
 -------------------------------------------
 
-Libxml2 version 2.8 must be installed for XML processing and validation.  It can be installed from source
-using the following commands:
+**Install Bower**
 
-    cd /tmp
-    wget ftp://xmlsoft.org/libxml2/libxml2-2.8.0.tar.gz
-    tar xzf libxml2-2.8.0.tar.gz
-    cd libxml2-2.8.0/
-    ./configure 
-    make
-    sudo make install
-    cd
+    sudo apt-get install nodejs
+    sudo apt-get install npm
+    sudo npm install bower -g
+    sudo ln -s /usr/bin/nodejs /usr/bin/node
 
-7. Installing Nokogiri using libxml2 2.8
--------------------------------------------
+**Getting the Crucible code**
 
-Nokogiri is used by Bonnie for XML processing and validation and must be installed against the libxml2 2.8
-libraries that were installed in step 6.
-
-    sudo -i
-    gem install nokogiri -v '1.6.0' -- --with-xml2-dir=/usr/local/lib --with-xml2-include=/usr/local/include/libxml2
-    exit
-
-8. Bonnie Source Code
--------------------------------------------
-
-**add bonnie user**
-
-    sudo adduser bonnie
-    sudo usermod -G sudo bonnie
-    sudo su - bonnie
-
-**Getting the Bonnie code**
-
-    git clone https://github.com/projecttacoma/bonnie.git
-    cd bonnie
+    git clone https://github.com/fhir-crucible/crucible.git
+    cd crucible
     bundle install
-    bundle exec rake assets:precompile 
-    exit
-
-
+    bower install
+    bundle exec rake assets:precompile RAILS_ENV=production
 
 9. Configure Passenger / Apache
 -------------------------------------------
 
 Install apache and passenger with the following commands:
 
-    sudo -i
-    apt-get install apache2
-    gem install passenger
+    sudo apt-get install apache2
+    sudo gem install passenger
 
 These should be the dependencies required for passenger:
 
-    apt-get install libcurl4-openssl-dev apache2-prefork-dev libapr1-dev libaprutil1-dev
+    sudo apt-get install libcurl4-openssl-dev apache2-prefork-dev libapr1-dev libaprutil1-dev
 
-Install the apache passenger module.  If you need other dependencies, the installer will tell you:
+Install the apache passenger module.  NOTE the configuration at the end. If you need other dependencies, the installer will tell you:
 
     passenger-install-apache2-module
 
-Add a file (as root, using sudo -i):
+Add a file for passenger configuration
 
-    /etc/apache2/sites-available/bonnie
+   sudo nano /etc/apache2/conf-available/passenger.conf
+
+Add the contents from the end of the passenger-install-apache2-module command... they should look something like:
+
+   LoadModule passenger_module /home/ubuntu/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/passenger-5.0.22/buildout/apache2/mod_passenger.so
+   <IfModule mod_passenger.c>
+     PassengerRoot /home/ubuntu/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/passenger-5.0.22
+     PassengerDefaultRuby /home/ubuntu/.rbenv/versions/2.2.3/bin/ruby
+   </IfModule>
+
+turn on the configuration
+
+    sudo ln -s /etc/apache2/conf-available/passenger.conf /etc/apache2/conf-enabled/passenger.conf
+
+Add a file for config info
+
+    sudo nano /etc/apache2/sites-available/crucible.conf
+
 With the following content (changing the path appropriately):
 
-    <VirtualHost *:80> 
-	DocumentRoot <path>/bonnie/current/public 
-	<Location /assets/> 
-		# Use of ETag is discouraged when Last-Modified is present
-		Header unset ETag
-		FileETag None 
-		# RFC says only cache for 1 year
-		ExpiresActive On 
-		ExpiresDefault "access plus 1 year"
-	</Location>
-	<Directory <path>/bonnie/current/public> 
-		AllowOverride all
-		Options -MultiViews
-		# Compress css and js
-		AddOutputFilterByType DEFLATE text/css application/x-javascript application/javascript text/javascript 
-	</Directory>
-  </VirtualHost> 
+    <VirtualHost *:80>
+            DocumentRoot <path>/crucible/public
+            <Directory <path>/crucible/public>
+                    Require all granted
+                    AllowOverride all
+                    Options -MultiViews
+                    # Compress css and js
+                    AddOutputFilterByType DEFLATE text/css application/x-javascript application/javascript text/javascript
+            </Directory>
+    </VirtualHost>
 
 Make the default apache site be the bonnie provided content:
 
-    rm /etc/apache2/sites-enabled/000-default
-    ln -s ../sites-available/bonnie /etc/apache2/sites-enabled/000-default
+    sudo rm /etc/apache2/sites-enabled/000-default.conf
+    sudo ln -s /etc/apache2/sites-available/crucible.conf /etc/apache2/sites-enabled/crucible.conf
 
-Locate Ruby and Passenger directory
-
-    ls /usr/local/rvm/gem/
-    * Ruby directory should be similar to "ruby-2.0.0-p481" 
-    
-    ls /usr/local/rvm/gem/[your ruby directory]/gem
-    * Passenger directory should be similar to "passenger-4.0.48"
- 
-Update the apache configuration with the following commands:
-    
-    echo 'LoadModule passenger_module /usr/local/rvm/gems/[ruby directory]/gems/[passenger directory]/buildout/apache2/mod_passenger.so  > /etc/apache2/mods-available/bonnie.conf
-
-    echo 'PassengerRoot /usr/local/rvm/gems/[ruby directory]/gems/[passenger directory]' >> /etc/apache2/mods-available/bonnie.conf
-
-    echo 'PassengerRuby /usr/local/rvm/wrappers/[ruby directory]' >> /etc/apache2/mods-available/bonnie.conf
-    ln -s ../mods-available/bonnie.conf /etc/apache2/mods-enabled/bonnie.conf
-
-Add a file (as root, using sudo -i):
-
-    /etc/apache2/conf.d/mod_passenger.conf 
-   
-With the following content (use output from passenger-install-apache2-module): 
-     
-      LoadModule passenger_module /usr/local/rvm/gems/[ruby directory/gems/[passenger directory]/buildout/apache2/mod_passenger.so 
-     <IfModule mod_passenger.c>
-          PassengerRoot /usr/local/rvm/gems/[ruby directory]/gems/[passenger directory]
-          PassengerDefaultRuby /usr/local/rvm/gems/[ruby directory]/wrappers/ruby
-          PassengerMinInstances 4
-          PassengerMaxPoolSize 4
-          PassengerMaxRequests 1000
-          PassengerPreStart http://localhost/
-     </IfModule> 
+Set the secret token. Edit the following file and replace <%= ENV["SECRET_KEY_BASE"] %> with a secret key.  You can also set this through the environment if you choose.
+    nano config/secrets.yml
 
 Restart apache:
 
-    service apache2 restart
+    sudo service apache2 restart
 
-Exit the root shell:
+Set up job runner
+    sudo nano /etc/init.d/delayed-job
 
-    exit
+Enter the following contents (NOTE: you will have to update the path)
 
-To open the Bonnie web app you'll need the server IP address from step 1.  The server IP address was found
+    #!/bin/bash
+    #
+    # delayed job
+    #
+    # chkconfig: - 99 15
+    # description: start, stop, restart God (bet you feel powerful)
+    #
+    
+    RETVAL=0
+    
+    case "$1" in
+        start)
+          cd /home/ubuntu/crucible
+          su ubuntu -c 'RAILS_ENV=production bin/delayed_job -n3 start'
+          RETVAL=$?
+          ;;
+        stop)
+          cd /home/crucible/crucible
+          su ubuntu -c 'RAILS_ENV=production bin/delayed_job stop'
+          RETVAL=$?
+          ;;
+        restart)
+          cd /home/ubuntu/crucible
+          su ubuntu -c 'RAILS_ENV=production bin/delayed_job restart'
+          RETVAL=$?
+          ;;
+        status)
+          cd /home/crucible/crucible
+          su ubuntu -c 'RAILS_ENV=production bin/delayed_job status'
+          RETVAL=$?
+          ;;
+        *)
+          echo "Usage: delayed-job {start|stop|restart|status}"
+          exit 1
+      ;;
+    esac
+    
+    exit $RETVAL
+
+To open the Crucible web app you'll need the server IP address from step 1.  The server IP address was found
 from the ifconfig command.  Open a web browser and enter
 
 http://&lt;server_ip_address from step 1&gt;/
