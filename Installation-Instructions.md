@@ -1,3 +1,5 @@
+NOTE: These are basic installation instructions.  Properly configuring a production server would require additional work.
+
 The installation will require the installation of the following components
   1. Ubuntu (these instructions are for Ubuntu version 14.04 LTS)
   2. Configure Proxy Settings
