@@ -207,7 +207,7 @@ Restart apache:
 Set up job runner
     sudo nano /etc/init.d/delayed-job
 
-Enter the following contents (NOTE: you will have to update the path)
+Enter the following contents (NOTE: you will have to update the path from /home/ubuntu to your user home)
 
     #!/bin/bash
     #
