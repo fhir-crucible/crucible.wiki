@@ -225,22 +225,22 @@ Enter the following contents (NOTE: you will have to update the path)
     case "$1" in
         start)
           cd /home/ubuntu/crucible
-          su ubuntu -c 'RAILS_ENV=production bin/delayed_job -n3 start'
+          su ubuntu -c 'export PATH=$PATH:/home/ubuntu/.rbenv/versions/2.2.3/bin/ ; RAILS_ENV=production bin/delayed_job -n3 start'
           RETVAL=$?
           ;;
         stop)
           cd /home/crucible/crucible
-          su ubuntu -c 'RAILS_ENV=production bin/delayed_job stop'
+          su ubuntu -c 'export PATH=$PATH:/home/ubuntu/.rbenv/versions/2.2.3/bin/ ; RAILS_ENV=production bin/delayed_job stop'
           RETVAL=$?
           ;;
         restart)
           cd /home/ubuntu/crucible
-          su ubuntu -c 'RAILS_ENV=production bin/delayed_job restart'
+          su ubuntu -c 'export PATH=$PATH:/home/ubuntu/.rbenv/versions/2.2.3/bin/ ; RAILS_ENV=production bin/delayed_job restart'
           RETVAL=$?
           ;;
         status)
           cd /home/crucible/crucible
-          su ubuntu -c 'RAILS_ENV=production bin/delayed_job status'
+          su ubuntu -c 'export PATH=$PATH:/home/ubuntu/.rbenv/versions/2.2.3/bin/ ; RAILS_ENV=production bin/delayed_job status'
           RETVAL=$?
           ;;
         *)
@@ -251,24 +251,13 @@ Enter the following contents (NOTE: you will have to update the path)
     
     exit $RETVAL
 
+Allow execution
+
+    sudo chmod a+x /etc/init.d/delayed-job
+
 To open the Crucible web app you'll need the server IP address from step 1.  The server IP address was found
 from the ifconfig command.  Open a web browser and enter
 
 http://&lt;server_ip_address from step 1&gt;/
 
-This should open the Bonnie web application.  Click on the "Register" link to add a new user and to get started with Bonnie
-
-Once you have added a user you will need to change that user to an admin so that you can approve other users.
-
-    bundle exec rake bonnie:users:grant_admin EMAIL=<EMAIL> RAILS_ENV=production
-
-Where <EMAIL> is the email of the account you registered with your admin user.
-
-Finally you need to approve your admin user:
-
-    mongo
-    use bonnie_production
-    db.users.update({email: '<EMAIL>'}, { $set: {admin: true}})
-    exit
-
-Now you should be able to log into bonnie as an admin user.
+This should open the Crucible web application.  Add a server url to begin testing FHIR. 
