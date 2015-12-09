@@ -4,11 +4,8 @@ The installation will require the installation of the following components
   3. Git
   4. RVM and Ruby 2
   5. MongoDB
-  6. Libxml2
-  7. Nokogiri
-  8. Bonnie Source Code
-  9. Configure Startup Processes
-  10. Configure Passenger / Apache
+  6. Crucible Source Code
+  7. Configure Passenger / Apache
 
 1. Installing Ubuntu
 -------------------------------------------
@@ -70,14 +67,14 @@ Set proper permissions on the new file:
 3. Installing Git
 -------------------------------------------
 
-Git is a source control system.  It will be used later to download the Bonnie source code.
+Git is a source control system.  It will be used later to download the Crucible source code.
 
     sudo apt-get install git-core
 
 4. Installing RVM and Ruby 2.0
 -------------------------------------------
 
-RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the Bonnie application.
+RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the Crucible application.
 
 First we will need to install some dependencies:
 
@@ -108,7 +105,7 @@ Install bundler.  Bundler is a Ruby Gem that allows downloading additional depe
 5. Installing MongoDB
 -------------------------------------------
 
-MongoDB is the database used by Bonnie.  To install MongoDB run the commands:
+MongoDB is the database used by Crucible.  To install MongoDB run the commands:
 
     sudo sh -c "echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' >> /etc/apt/sources.list"
     sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10
@@ -128,7 +125,7 @@ Type 'exit' to exit the mongo shell
 
     exit
 
-8. Crucible Source Code
+6. Crucible Source Code
 -------------------------------------------
 
 **Install Bower**
@@ -146,7 +143,7 @@ Type 'exit' to exit the mongo shell
     bower install
     bundle exec rake assets:precompile RAILS_ENV=production
 
-9. Configure Passenger / Apache
+7. Configure Passenger / Apache
 -------------------------------------------
 
 Install apache and passenger with the following commands:
@@ -195,7 +192,7 @@ With the following content (changing the path appropriately):
             </Directory>
     </VirtualHost>
 
-Make the default apache site be the bonnie provided content:
+Make the default apache site be the crucible provided content:
 
     sudo rm /etc/apache2/sites-enabled/000-default.conf
     sudo ln -s /etc/apache2/sites-available/crucible.conf /etc/apache2/sites-enabled/crucible.conf
