@@ -7,6 +7,7 @@ Installation instructions for CentOS 7.1.1503
     sudo yum install -y gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel openssl-devel make bzip2 autoconf automake libtool bison iconv-devel
 
 skip if you use another editor... I hate vi
+
     sudo yum install -y nano
 
 ### Apache
