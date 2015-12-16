@@ -31,6 +31,8 @@ enter the contents:
     gpgcheck=0
     enabled=1
 
+start mongo
+
     sudo yum install -y mongodb-org
     sudo chkconfig mongod on
     sudo service mongod start
