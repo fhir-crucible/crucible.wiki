@@ -38,26 +38,30 @@ start mongo
     sudo service mongod start
 
 ### Install NPM and bower
-sudo curl -sL https://rpm.nodesource.com/setup | sudo bash -
-sudo yum install -y nodejs
-sudo -E npm install -g bower
+
+    sudo curl -sL https://rpm.nodesource.com/setup | sudo bash -
+    sudo yum install -y nodejs
+    sudo -E npm install -g bower
 
 ### install passenger
-sudo yum install -y epel-release pygpgme curl
-sudo curl --fail -sSLo /etc/yum.repos.d/passenger.repo https://oss-binaries.phusionpassenger.com/yum/definitions/el-passenger.repo
-sudo yum install -y mod_passenger
-sudo yum install -y ruby-devel
+
+    sudo yum install -y epel-release pygpgme curl
+    sudo curl --fail -sSLo /etc/yum.repos.d/passenger.repo https://oss-binaries.phusionpassenger.com/yum/definitions/el-passenger.repo
+    sudo yum install -y mod_passenger
+    sudo yum install -y ruby-devel
 
 ### Add crucible user:
-sudo useradd -m crucible
-sudo passwd crucible
+
+    sudo useradd -m crucible
+    sudo passwd crucible
 
 ### Crucible code
-sudo su crucible
-cd
-gem install bundler
-echo 'export PATH=${PATH}:${HOME}/bin' >> .bashrc
-source .bashrc
+
+    sudo su crucible
+    cd
+    gem install bundler
+    echo 'export PATH=${PATH}:${HOME}/bin' >> .bashrc
+    source .bashrc
     git clone https://github.com/fhir-crucible/crucible.git
     cd crucible
     bundle install --deployment
