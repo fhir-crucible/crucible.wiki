@@ -73,6 +73,7 @@ start mongo
     bundle exec rake secret RAILS_ENV=production
     # enter secret from previous command
     nano config/secrets.yml
+    # exit from crucible user
     exit
 
 ### Configure apache
@@ -80,6 +81,7 @@ start mongo
     sudo nano /etc/httpd/conf.d/crucible.conf
 
 Enter the following contents
+
     NameVirtualHost *:80
     <VirtualHost *:80>
       DocumentRoot /var/www/crucible/public
@@ -102,11 +104,15 @@ add the following lines under PassengerRuby line
     PassengerDefaultGroup crucible
 
 ### Move crucible to make SELinux happy
+
     sudo mv /home/crucible/crucible /var/www
 
 ### Setup delayed job to start on startup
+
     sudo nano /etc/init.d/delayed_job
+
 Enter the following contents
+
     #!/bin/bash
     #
     # delayed job
@@ -147,15 +153,19 @@ Enter the following contents
     exit $RETVAL
 
 Start delayed job
+
     sudo chmod a+x /etc/init.d/delayed-job
     sudo chkconfig --level 345 delayed-job on
     sudo /etc/init.d/delayed-job start
 
 ### Add SELinux permissions
+
 note the time from the following
+
     date
 
 Create a policy file with the following
+
     sudo yum install -y policycoreutils-python
     sudo setenforce 0
     sudo systemctl restart httpd
