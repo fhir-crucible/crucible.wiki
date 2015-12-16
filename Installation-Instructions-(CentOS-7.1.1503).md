@@ -10,7 +10,7 @@ Install nano, skip if you use another editor... you'll need to change the editin
 
     sudo yum install -y nano
 
-### Apache
+### Install Apache
     sudo yum install -y httpd
     sudo firewall-cmd --permanent --add-port=80/tcp
     sudo firewall-cmd --reload
