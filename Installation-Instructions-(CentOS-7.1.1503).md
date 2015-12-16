@@ -23,7 +23,8 @@ Install nano, skip if you use another editor... you'll need to change the editin
 ### install mongo
     sudo nano /etc/yum.repos.d/MongoDB.repo
 
-### enter the contents:
+enter the contents:
+
     [mongodb]
     name=MongoDB Repository
     baseurl=http://downloads-distro.mongodb.org/repo/redhat/os/x86_64/
