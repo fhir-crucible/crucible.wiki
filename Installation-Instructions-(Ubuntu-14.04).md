@@ -109,10 +109,10 @@ Install bundler.  Bundler is a Ruby Gem that allows downloading additional depe
 
 MongoDB is the database used by Crucible.  To install MongoDB run the commands:
 
-    sudo sh -c "echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' >> /etc/apt/sources.list"
+    sudo sh -c "echo 'deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.0 multiverse' >> /etc/apt/sources.list"
     sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10
     sudo apt-get update
-    sudo apt-get install mongodb-10gen=2.4.6
+    sudo apt-get install -y mongodb-org=3.0.12 mongodb-org-server=3.0.12 mongodb-org-shell=3.0.12 mongodb-org-mongos=3.0.12 mongodb-org-tools=3.0.12
     sudo service mongodb start
 
 To test connection (wait at least 15 seconds to let the db start up), run the command below.  If the command exits with a error about not being able to connect, then reboot, and log back in as the admin user.  Sometimes mongodb fails to create a network socket when it is started immediately after installation.  It should automatically start when the system is rebooted.
@@ -120,7 +120,7 @@ To test connection (wait at least 15 seconds to let the db start up), run the co
     mongo
 
 This should output 
-**_MongoDB shell version: 2.4.x_**
+**_MongoDB shell version: 3.0.x_**
 
 
 Type 'exit' to exit the mongo shell
