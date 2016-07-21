@@ -155,7 +155,7 @@ Type 'exit' to exit the mongo shell
 Install apache and passenger with the following commands:
 
     sudo apt-get install apache2
-    sudo gem install passenger
+    gem install passenger
 
 These should be the dependencies required for passenger:
 
