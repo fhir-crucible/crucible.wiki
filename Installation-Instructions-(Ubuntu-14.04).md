@@ -118,7 +118,6 @@ MongoDB is the database used by Crucible.  To install MongoDB run the commands:
     echo "mongodb-org-shell hold" | sudo dpkg --set-selections
     echo "mongodb-org-mongos hold" | sudo dpkg --set-selections
     echo "mongodb-org-tools hold" | sudo dpkg --set-selections
-    sudo service mongodb start
 
 To test connection (wait at least 15 seconds to let the db start up), run the command below.  If the command exits with a error about not being able to connect, then reboot, and log back in as the admin user.  Sometimes mongodb fails to create a network socket when it is started immediately after installation.  It should automatically start when the system is rebooted.
 
