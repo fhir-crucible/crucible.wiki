@@ -262,6 +262,10 @@ Set Delayed Job to start up automatically
 
     sudo update-rc.d delayed-job defaults
 
+Then start the Delayed Job:
+
+    sudo /etc/init.d/delayed-job start
+
 To open the Crucible web app you'll need the server IP address from step 1.  The server IP address was found
 from the ifconfig command.  Open a web browser and enter
 
