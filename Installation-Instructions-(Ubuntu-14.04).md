@@ -232,7 +232,7 @@ Enter the following contents (NOTE: you will have to update the path from /home/
           RETVAL=$?
           ;;
         stop)
-          cd /home/crucible/crucible
+          cd /home/ubuntu/crucible
           su ubuntu -c 'export PATH=$PATH:/home/ubuntu/.rbenv/versions/2.2.3/bin/ ; RAILS_ENV=production bin/delayed_job stop'
           RETVAL=$?
           ;;
@@ -242,7 +242,7 @@ Enter the following contents (NOTE: you will have to update the path from /home/
           RETVAL=$?
           ;;
         status)
-          cd /home/crucible/crucible
+          cd /home/ubuntu/crucible
           su ubuntu -c 'export PATH=$PATH:/home/ubuntu/.rbenv/versions/2.2.3/bin/ ; RAILS_ENV=production bin/delayed_job status'
           RETVAL=$?
           ;;
