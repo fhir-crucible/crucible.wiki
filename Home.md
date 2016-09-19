@@ -2,9 +2,9 @@ Project Crucible is focused on testing and verification of server implementation
 
 # We are actively looking for project contributors and maintainers! 
 
-If you are new to open source, please check out [github's guide to contributing](https://guides.github.com/activities/contributing-to-open-source/), otherwise please start
-
+If you are new to open source, please check out [github's guide to contributing](https://guides.github.com/activities/contributing-to-open-source/), otherwise please start contributing by:
 - Creating Issues
-- Fork our repos and issue a pull request!
-- Edit our Wiki
-- Contribute to the discussion on chat.fhir.org
+- Forking our repos and issuing pull requests
+- Editing our Wiki
+- Contributing to the [Crucible discussion on chat.fhir.org](https://chat.fhir.org/#narrow/stream/crucible)
+
