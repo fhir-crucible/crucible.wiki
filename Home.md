@@ -16,3 +16,4 @@ Crucible is a Ruby on Rails application that is built to run on top of Mongo DB.
 - [Plan Executor](https://github.com/fhir-crucible/plan_executor): the library that contains and runs all the tests executed by Crucible. This can also be used as a separate command-line tool and integrated with Continuous Integration tools.
 - [FHIR Client](https://github.com/fhir-crucible/fhir_client): this library implements the FHIR RESTful API including the extended operations (e.g. $everything).
 - [FHIR Models](https://github.com/fhir-crucible/fhir_models): this library implements the FHIR Resources. Most of the code is auto-generated from the [StructureDefinitions and ValueSets produced by the official FHIR build](http://hl7-fhir.github.io/downloads.html).
+- [FHIR Scorecard](https://github.com/fhir-crucible/fhir_scorecard): this library implements the rubrics used to score a Bundle representing a patient record.
