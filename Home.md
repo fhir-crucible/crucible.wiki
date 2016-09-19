@@ -8,3 +8,11 @@ If you are new to open source, please check out [github's guide to contributing]
 - Editing our Wiki
 - Contributing to the [Crucible discussion on chat.fhir.org](https://chat.fhir.org/#narrow/stream/crucible)
 
+# Guide to Crucible Architecture 101
+
+Crucible is a Ruby on Rails application that is built to run on top of Mongo DB. The project has five main repositories:
+
+- [Crucible](https://github.com/fhir-crucible/crucible): the Ruby on Rails application
+- [Plan Executor](https://github.com/fhir-crucible/plan_executor): the library that contains and runs all the tests executed by Crucible. This can also be used as a command-line module and integrated with Continuous Integration tools.
+- [FHIR Client](https://github.com/fhir-crucible/fhir_client): this library implements the FHIR RESTful API.
+- [FHIR Models](https://github.com/fhir-crucible/fhir_models): this library implements the FHIR Resources. Most of the code is auto-generated from the [StructureDefinitions and ValueSets produced by the official FHIR build](http://hl7-fhir.github.io/downloads.html).
